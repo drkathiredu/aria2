@@ -1,0 +1,32 @@
+services:
+  aria2:
+    image: p3terx/aria2-pro:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Kolkata
+      - RPC_SECRET=000000
+      - RPC_PORT=6800
+      - LISTEN_PORT=6888
+    expose:
+      - "6800"
+    ports:
+      - "6888:6888"
+      - "6888:6888/udp"
+    volumes:
+      - aria2-config:/config
+      - type: bind
+        source: /mnt/pcloud
+        target: /downloads
+        bind:
+          propagation: rshared
+
+  ariang:
+    image: p3terx/ariang:latest
+    restart: unless-stopped
+    expose:
+      - "6880"
+
+volumes:
+  aria2-config:
